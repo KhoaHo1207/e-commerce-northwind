@@ -1,0 +1,157 @@
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules/
+.pnpm-store/
+.npm/
+.yarn/
+.bun/
+
+
+# ==========================================
+# Environment variables / Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Local secrets
+*.pem
+*.key
+*.crt
+
+
+# ==========================================
+# Build output
+# ==========================================
+dist/
+build/
+out/
+
+# TypeScript
+*.tsbuildinfo
+
+
+# ==========================================
+# Logs
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+bun-debug.log*
+
+
+# ==========================================
+# Coverage / Testing
+# ==========================================
+coverage/
+.nyc_output/
+.vitest/
+playwright-report/
+test-results/
+
+
+# ==========================================
+# Runtime / Temporary files
+# ==========================================
+.tmp/
+temp/
+tmp/
+.cache/
+
+*.pid
+*.pid.lock
+
+
+# ==========================================
+# Drizzle
+# ==========================================
+# Drizzle migration snapshots should normally
+# be committed, so DO NOT ignore drizzle/
+#
+# drizzle/
+# drizzle.config.ts
+
+
+# ==========================================
+# Database local files
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+
+# PostgreSQL dumps / backups
+*.sql.bak
+*.dump
+*.backup
+
+
+# ==========================================
+# OS files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+
+
+# ==========================================
+# IDE / Editors
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.idea/
+*.iml
+
+*.swp
+*.swo
+*~
+
+
+# ==========================================
+# TypeScript / JavaScript tooling
+# ==========================================
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Turbo / Nx
+.turbo/
+.nx/
+
+
+# ==========================================
+# Docker
+# ==========================================
+docker-compose.override.yml
+
+# Local Docker environment
+.env.docker
+
+
+# ==========================================
+# Vercel / Deployment
+# ==========================================
+.vercel/
+
+# Netlify
+.netlify/
+
+
+# ==========================================
+# Misc
+# ==========================================
+*.orig
+*.rej
