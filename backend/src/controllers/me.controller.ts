@@ -1,7 +1,8 @@
+import { getAuth } from "@clerk/express";
+
 import { getLocalUser } from "@/lib/users.js";
 import { asyncHandler } from "@/middlewares/async-handler.middleware.js";
 import { AppError } from "@/utils/app-error.js";
-import { getAuth } from "@clerk/express";
 
 export const getMe = asyncHandler(async (req, res) => {
   const { userId, isAuthenticated } = getAuth(req);

@@ -1,6 +1,9 @@
-import server from "./app.js";
+import "./instrument.js";
+
 import keepAliveCron from "@/lib/cron.js";
 import { getEnv } from "@/lib/env.js";
+
+import server from "./app.js";
 
 const env = getEnv();
 

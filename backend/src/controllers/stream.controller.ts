@@ -1,3 +1,5 @@
+import { clerkClient, getAuth } from "@clerk/express";
+
 import { getEnv } from "@/lib/env.js";
 import {
   getStreamChatServer,
@@ -7,7 +9,6 @@ import {
 import { getLocalUser } from "@/lib/users.js";
 import { asyncHandler } from "@/middlewares/async-handler.middleware.js";
 import { AppError } from "@/utils/app-error.js";
-import { clerkClient, getAuth } from "@clerk/express";
 
 const env = getEnv();
 

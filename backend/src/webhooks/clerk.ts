@@ -1,10 +1,11 @@
-import { getEnv } from "@/lib/env.js";
-import type { Request, Response } from "express";
 import { verifyWebhook } from "@clerk/backend/webhooks";
-import { parseRole } from "@/lib/roles.js";
+import { eq } from "drizzle-orm";
+import type { Request, Response } from "express";
+
 import { db } from "@/db/index.js";
 import { users } from "@/db/schema.js";
-import { eq } from "drizzle-orm";
+import { getEnv } from "@/lib/env.js";
+import { parseRole } from "@/lib/roles.js";
 
 export async function clerkWebhookHandler(req: Request, res: Response) {
   const env = getEnv();

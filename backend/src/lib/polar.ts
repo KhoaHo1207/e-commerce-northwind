@@ -1,5 +1,6 @@
-import type { Env } from "./env.js";
 import { AppError } from "@/utils/app-error.js";
+
+import type { Env } from "./env.js";
 
 type CheckoutCreateBody = {
   products: string[];

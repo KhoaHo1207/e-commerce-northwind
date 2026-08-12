@@ -1,6 +1,7 @@
 import { StreamChat } from "stream-chat";
-import type { Env } from "@/lib/env.js";
+
 import type { UserRole } from "@/db/schema.js";
+import type { Env } from "@/lib/env.js";
 
 export function streamChatDisplayName(
   role: UserRole,
