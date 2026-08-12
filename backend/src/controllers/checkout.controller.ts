@@ -1,3 +1,7 @@
+import { getAuth } from "@clerk/express";
+import { and, eq, inArray } from "drizzle-orm";
+import { z } from "zod";
+
 import { db } from "@/db/index.js";
 import {
   checkoutSessions,
@@ -9,9 +13,6 @@ import { polarCreateCheckout } from "@/lib/polar.js";
 import { getLocalUser } from "@/lib/users.js";
 import { asyncHandler } from "@/middlewares/async-handler.middleware.js";
 import { AppError } from "@/utils/app-error.js";
-import { getAuth } from "@clerk/express";
-import { and, eq, inArray } from "drizzle-orm";
-import { z } from "zod";
 
 const env = getEnv();
 

@@ -1,6 +1,7 @@
-import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import dotenv from "dotenv";
 import { z } from "zod";
 
 // Load .env before any Zod parse. ESM imports are hoisted, so calling
@@ -31,6 +32,11 @@ const envSchema = z.object({
   IMAGEKIT_PRIVATE_KEY: z.string().min(1),
 
   FRONTEND_URL: z.string().url(),
+
+  SENTRY_DSN: z.preprocess(
+    (v) => (v === "" || v == null ? undefined : v),
+    z.string().url().optional()
+  ),
 
   POLAR_ACCESS_TOKEN: z.preprocess(
     (v) => (v === "" || v == null ? undefined : v),

@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import { AppError } from "@/utils/app-error.js";
+
 import { getEnv } from "@/lib/env.js";
+import { AppError } from "@/utils/app-error.js";
 
 export function errorMiddleware(
   err: unknown,
@@ -27,6 +28,7 @@ export function errorMiddleware(
         : "Internal server error";
 
   const details = err instanceof AppError ? err.details : undefined;
+  const sentryId = (res as Response & { sentry?: string }).sentry;
 
   if (statusCode >= 500) {
     console.error("Unhandled error:", err);
@@ -36,6 +38,7 @@ export function errorMiddleware(
     success: false,
     error: message,
     ...(details !== undefined ? { details } : {}),
+    ...(sentryId !== undefined ? { sentryId } : {}),
     ...(env.NODE_ENV !== "production" &&
       err instanceof Error && { stack: err.stack }),
   });

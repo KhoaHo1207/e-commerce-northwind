@@ -1,13 +1,13 @@
+import { relations } from "drizzle-orm";
 import {
+  boolean,
+  integer,
+  jsonb,
   pgTable,
   text,
-  integer,
   timestamp,
   uuid,
-  boolean,
-  jsonb,
 } from "drizzle-orm/pg-core";
-import { relations } from "drizzle-orm";
 
 export type OrderStatus = "pending" | "paid" | "failed";
 export type UserRole = "customer" | "support" | "admin";

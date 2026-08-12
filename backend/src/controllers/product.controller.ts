@@ -1,8 +1,9 @@
+import { and, desc, eq } from "drizzle-orm";
+
 import { db } from "@/db/index.js";
 import { products } from "@/db/schema.js";
 import { asyncHandler } from "@/middlewares/async-handler.middleware.js";
 import { AppError } from "@/utils/app-error.js";
-import { and, desc, eq } from "drizzle-orm";
 
 export const getProducts = asyncHandler(async (req, res) => {
   const cat =

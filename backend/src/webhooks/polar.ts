@@ -1,13 +1,14 @@
-import type { Request, Response } from "express";
-import { Webhook, WebhookVerificationError } from "standardwebhooks";
 import { eq } from "drizzle-orm";
-import { getEnv } from "@/lib/env.js";
+import { Webhook, WebhookVerificationError } from "standardwebhooks";
+import type { Request, Response } from "express";
+
 import { db } from "@/db/index.js";
 import {
   checkoutSessions,
   orderItems,
   orders,
 } from "@/db/schema.js";
+import { getEnv } from "@/lib/env.js";
 
 type PolarWebhookEvent = {
   type: string;

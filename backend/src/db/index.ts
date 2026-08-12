@@ -1,8 +1,9 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 
-import * as schema from "./schema.js";
 import { getEnv } from "@/lib/env.js";
+
+import * as schema from "./schema.js";
 
 const env = getEnv();
 
