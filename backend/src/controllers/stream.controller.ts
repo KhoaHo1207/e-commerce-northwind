@@ -6,6 +6,7 @@ import {
 } from "@/lib/stream.js";
 import { getLocalUser } from "@/lib/users.js";
 import { asyncHandler } from "@/middlewares/async-handler.middleware.js";
+import { AppError } from "@/utils/app-error.js";
 import { clerkClient, getAuth } from "@clerk/express";
 
 const env = getEnv();
@@ -14,23 +15,16 @@ export const createStreamToken = asyncHandler(async (req, res) => {
   const { userId, isAuthenticated } = getAuth(req);
 
   if (!userId || !isAuthenticated) {
-    return res.status(401).json({
-      success: false,
-      message: "Unauthorized",
-    });
+    throw new AppError("Unauthorized", 401);
   }
 
   const localUser = await getLocalUser(userId);
 
   if (!localUser) {
-    return res.status(503).json({
-      success: false,
-      message: "Account not synced yet",
-    });
+    throw new AppError("Account not synced yet", 409);
   }
 
   const server = getStreamChatServer(env);
-
   const clerkUser = await clerkClient.users.getUser(userId);
 
   const combined =
@@ -53,7 +47,7 @@ export const createStreamToken = asyncHandler(async (req, res) => {
 
   const token = server.createToken(sid);
 
-  return res.status(200).json({
+  res.status(200).json({
     success: true,
     message: "Stream token created",
     data: {

@@ -4,10 +4,12 @@ import morgan from "morgan";
 import helmet from "helmet";
 import { clerkMiddleware } from "@clerk/express";
 import { clerkWebhookHandler } from "@/webhooks/clerk.js";
+import { polarWebhookHandler } from "@/webhooks/polar.js";
 import { getEnv } from "@/lib/env.js";
 import meRouter from "@/routes/me.route.js";
 import productRouter from "@/routes/product.route.js";
 import streamRouter from "@/routes/stream.route.js";
+import checkoutRouter from "@/routes/checkout.route.js";
 import { notFoundMiddleware } from "@/middlewares/not-found.middleware.js";
 import { errorMiddleware } from "@/middlewares/error.middleware.js";
 
@@ -22,11 +24,14 @@ const rawJson = express.raw({
   limit: "1mb",
 });
 
-// Clerk webhook needs the raw body for Svix signature verification — do not use express.json() here.
+// Webhooks need the raw body for signature verification — register before express.json().
 app.post("/webhooks/clerk", rawJson, (req, res) => {
   void clerkWebhookHandler(req, res);
 });
 
+app.post("/webhooks/polar", rawJson, (req, res) => {
+  void polarWebhookHandler(req, res);
+});
 //middlewares
 app.use(express.json());
 app.use(
@@ -56,7 +61,7 @@ app.get("/", (_req, res) => {
 app.use("/api/me", meRouter);
 app.use("/api/product", productRouter);
 app.use("/api/stream", streamRouter);
-
+app.use("/api/checkout", checkoutRouter);
 // Optional: serve a static frontend from ./public (e.g. Next `output: "export"`).
 // With separate Render services, Next runs on its own — this stays unused unless you add a public/ build.
 const publicDir = path.join(process.cwd(), "public");

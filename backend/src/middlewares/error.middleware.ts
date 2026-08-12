@@ -13,7 +13,9 @@ export function errorMiddleware(
   const statusCode =
     err instanceof AppError
       ? err.statusCode
-      : err instanceof Error && "statusCode" in err && typeof err.statusCode === "number"
+      : err instanceof Error &&
+          "statusCode" in err &&
+          typeof err.statusCode === "number"
         ? err.statusCode
         : 500;
 
@@ -24,12 +26,16 @@ export function errorMiddleware(
         ? err.message
         : "Internal server error";
 
+  const details = err instanceof AppError ? err.details : undefined;
+
   if (statusCode >= 500) {
     console.error("Unhandled error:", err);
   }
 
   res.status(statusCode).json({
+    success: false,
     error: message,
+    ...(details !== undefined ? { details } : {}),
     ...(env.NODE_ENV !== "production" &&
       err instanceof Error && { stack: err.stack }),
   });

@@ -32,10 +32,19 @@ const envSchema = z.object({
 
   FRONTEND_URL: z.string().url(),
 
-  POLAR_ACCESS_TOKEN: z.string().optional(),
-  POLAR_WEBHOOK_SECRET: z.string().optional(),
-  POLAR_API_BASE: z.string().default("http://sandbox-api.polar.sh"),
-  POLAR_CHECKOUT_PRODUCT_ID: z.string().min(1),
+  POLAR_ACCESS_TOKEN: z.preprocess(
+    (v) => (v === "" || v == null ? undefined : v),
+    z.string().min(1).optional()
+  ),
+  POLAR_WEBHOOK_SECRET: z.preprocess(
+    (v) => (v === "" || v == null ? undefined : v),
+    z.string().min(1).optional()
+  ),
+  POLAR_API_BASE: z.string().url().default("https://sandbox-api.polar.sh"),
+  POLAR_CHECKOUT_PRODUCT_ID: z.preprocess(
+    (v) => (v === "" || v == null ? undefined : v),
+    z.string().uuid().optional()
+  ),
 });
 
 export type Env = z.infer<typeof envSchema>;
