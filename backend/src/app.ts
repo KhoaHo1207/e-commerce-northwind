@@ -7,6 +7,7 @@ import { clerkWebhookHandler } from "@/webhooks/clerk.js";
 import { getEnv } from "@/lib/env.js";
 import meRouter from "@/routes/me.route.js";
 import productRouter from "@/routes/product.route.js";
+import streamRouter from "@/routes/stream.route.js";
 import { notFoundMiddleware } from "@/middlewares/not-found.middleware.js";
 import { errorMiddleware } from "@/middlewares/error.middleware.js";
 
@@ -54,6 +55,7 @@ app.get("/", (_req, res) => {
 
 app.use("/api/me", meRouter);
 app.use("/api/product", productRouter);
+app.use("/api/stream", streamRouter);
 
 // Optional: serve a static frontend from ./public (e.g. Next `output: "export"`).
 // With separate Render services, Next runs on its own — this stays unused unless you add a public/ build.
@@ -76,7 +78,7 @@ if (fs.existsSync(publicDir)) {
     res.sendFile(path.join(publicDir, "index.html"), (err) => next(err));
   });
 }
-
+//error handling
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
