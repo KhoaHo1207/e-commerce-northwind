@@ -1,15 +1,19 @@
-import express, { type Express } from "express";
+import express from "express";
 import cors from "cors";
 import morgan from "morgan";
 import helmet from "helmet";
 import { clerkMiddleware } from "@clerk/express";
 import { clerkWebhookHandler } from "@/webhooks/clerk.js";
 import { getEnv } from "@/lib/env.js";
+import meRouter from "@/routes/me.route.js";
+import productRouter from "@/routes/product.route.js";
+import { notFoundMiddleware } from "@/middlewares/not-found.middleware.js";
+import { errorMiddleware } from "@/middlewares/error.middleware.js";
 
 import fs from "node:fs";
 import path from "node:path";
 
-const app: Express = express();
+const app = express();
 const env = getEnv();
 
 const rawJson = express.raw({
@@ -48,6 +52,9 @@ app.get("/", (_req, res) => {
   res.send("Hello World");
 });
 
+app.use("/api/me", meRouter);
+app.use("/api/product", productRouter);
+
 // Optional: serve a static frontend from ./public (e.g. Next `output: "export"`).
 // With separate Render services, Next runs on its own — this stays unused unless you add a public/ build.
 const publicDir = path.join(process.cwd(), "public");
@@ -70,6 +77,7 @@ if (fs.existsSync(publicDir)) {
   });
 }
 
-//error handling
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
